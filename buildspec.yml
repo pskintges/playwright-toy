@@ -16,6 +16,7 @@ phases:
     commands:
       - apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get install -y awscli
       - echo "Installing project dependencies for TEST_ENV=$TEST_ENV"
+      - aws codeartifact login --tool npm --domain pskintges-lab --repository npm-proxy
       - npm ci
       # No 'playwright install' needed: browsers are baked into the image.
 
