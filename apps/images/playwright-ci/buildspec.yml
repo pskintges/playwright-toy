@@ -1,0 +1,17 @@
+version: 0.2
+env:
+  variables:
+    REPO: playwright-ci
+    TAG: v1.61.1
+phases:
+  pre_build:
+    commands:
+      - ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+      - REGISTRY=$ACCOUNT.dkr.ecr.us-east-1.amazonaws.com
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin $REGISTRY
+  build:
+    commands:
+      - docker build -t $REGISTRY/$REPO:$TAG images/playwright-ci
+  post_build:
+    commands:
+      - docker push $REGISTRY/$REPO:$TAG
