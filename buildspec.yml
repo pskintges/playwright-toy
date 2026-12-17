@@ -14,10 +14,6 @@ phases:
     runtime-versions:
       nodejs: 20
     commands:
-      - apt-get update -y && DEBIAN_FRONTEND=noninteractive apt-get install -y unzip curl
-      - curl -sS "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
-      - unzip -q /tmp/awscliv2.zip -d /tmp
-      - /tmp/aws/install
       - aws --version
       - aws codeartifact login --tool npm --domain dimoventures --repository npm-proxy
       - npm ci
